@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Vinculo de mi carpeta XD con AWS
+
+Resources:
+  MiFuncionLambda:
+    Type: AWS::Serverless::Function
+    Properties:
+      # AQUÍ VINCULAMOS TU CARPETA LOCAL
+      CodeUri: lambda_handler/
+      Handler: lambda_handler.lambda_handler
+      Runtime: python3.12
+      MemorySize: 128
+      Timeout: 10
+      Policies:
+        - AmazonDynamoDBFullAccess # Permiso para tu tabla RegistroVisitas
+      Events:
+        MiApi:
+          Type: Api
+          Properties:
+            Path: /MiPrimeraLambda
+            Method: get
+Outputs:
+  MiApiUrl:
+    Description: "URL de mi API para Angular"
+    Value: !Sub "https://0lhzypovx3.execute-api.us-east-1.amazonaws.com/Prod/MiPrimeraLambda"
